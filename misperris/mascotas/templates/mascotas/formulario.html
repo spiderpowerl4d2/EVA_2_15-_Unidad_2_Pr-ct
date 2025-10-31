@@ -1,0 +1,222 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Crear una Cuenta - Mis Perris{% endblock %}
+
+{% block content %}
+<section class="gallery-hero">
+    <div class="hero-content">
+        <h1>Únete a Mis Perris</h1>
+        <p>¡Crea tu cuenta y forma parte de nuestra comunidad!</p>
+    </div>
+</section>
+
+<section class="gallery-content">
+    <div class="container">
+        <div class="registration-container">
+            <div class="registration-form">
+                <h2>Crea una Cuenta</h2>
+                <form method="post" class="signup-form">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="nombres" name="nombres" placeholder="Ingrese nombres" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="apellidos" name="apellidos" placeholder="Ingrese apellidos" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <input type="email" id="correo" name="correo" placeholder="Ingrese correo" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="usuario" name="usuario" placeholder="Ingrese usuario" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="contraseña" name="contraseña" placeholder="Ingrese contraseña" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ingrese teléfono" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-register">registrar</button>
+                    
+                    <p class="login-link">¿Ya tienes una cuenta? <a href="#" onclick="alert('Función de login por implementar')">Ingresa Aquí</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Estilos para mensajes */
+.messages {
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.alert.success {
+    background-color: rgba(76, 175, 80, 0.9);
+    color: white;
+    border: 1px solid rgba(76, 175, 80, 1);
+}
+
+.alert.error {
+    background-color: rgba(244, 67, 54, 0.9);
+    color: white;
+    border: 1px solid rgba(244, 67, 54, 1);
+}
+
+.registration-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 40px 0;
+}
+
+.registration-form {
+    background: linear-gradient(135deg, #4FC3F7 0%, #29B6F6 100%);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 500px;
+    color: white;
+}
+
+.registration-form h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    font-weight: 300;
+    color: white;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-group input::placeholder {
+    color: #666;
+    font-size: 14px;
+}
+
+.btn-register {
+    background: #FF5722;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: lowercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.btn-register:hover {
+    background: #E64A19;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 87, 34, 0.3);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.login-link a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .registration-form {
+        margin: 20px;
+        padding: 30px 25px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .registration-form h2 {
+        font-size: 1.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .registration-form {
+        margin: 10px;
+        padding: 25px 20px;
+    }
+    
+    .form-group input {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+    
+    .btn-register {
+        padding: 12px 25px;
+        font-size: 16px;
+    }
+}
+</style>
+{% endblock %}

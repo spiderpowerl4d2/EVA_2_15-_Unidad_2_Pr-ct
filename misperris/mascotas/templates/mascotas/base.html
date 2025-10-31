@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mis Perris - ONG Protección de Mascotas{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'mascotas/css/style.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🐕 Mis Perris</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/galeria/">Galería</a></li>
+                    <li><a href="/formulario/">Formulario</a></li>
+                    <li><a href="/quienes-somos/">Quienes Somos</a></li>
+                    <!-- Páginas de prueba/desarrollo -->
+                    <!-- <li><a href="/bienvenida/">Bienvenida</a></li> -->
+                    <li><a href="/login/">Login</a></li>
+                    <!-- <li><a href="/frutas/">frutas</a></li> -->
+                </ul>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Mis Perris © 2025. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'mascotas/js/script.js' %}"></script>
+</body>
+</html>

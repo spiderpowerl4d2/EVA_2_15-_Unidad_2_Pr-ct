@@ -1,0 +1,62 @@
+{% extends 'mascotas/base.html' %}
+{% block title %}Inicio - Mis Perris{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Mascotas Felices de Mis Perris</h1>
+        <p>¡Cual es tu próxima mascota!</p>
+        <a href="{% url 'mascotas:galeria' %}" class="btn">Leer Más</a>
+    </div>
+</section>
+{% load static %}
+<!-- Welcome Section -->
+<section class="welcome">
+    <div class="container">
+        <h2>Bienvenidos a nuestro club</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam, rhoncus rutrum lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam posuere paucibus porttitor massa. Imperdiet mauris euismod et conubia nunc massa sed elit libero ut.</p>
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section class="blog-section">
+    <div class="container">
+        <h3>Lo último de nuestro blog</h3>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img src="{% static 'mascotas/img/p1.jpg' %}" alt="Perrito con amigos">
+                <h4>Perrito con amigos</h4>
+            </div>
+            <div class="blog-card">
+                <img src="{% static 'mascotas/img/p2.jpg' %}" alt="Simpática perros">
+                <h4>Simpática perros</h4>
+            </div>
+            <div class="blog-card">
+                <img src="{% static 'mascotas/img/p3.jpg' %}" alt="La boda mascota">
+                <h4>La boda mascota</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pets Gallery -->
+<section class="pets-gallery">
+    <div class="container">
+        <h3>Para muchos de nosotros las mascotas son miembros de la familia</h3>
+        <div class="pets-grid">
+            {% for mascota in mascotas_destacadas %}
+            <div class="pet-card">
+                {% if mascota.foto %}
+                <img src="{% static 'mascotas/img/' %}{{ mascota.foto }}" class="pet-image" alt="{{ mascota.nombre }}">
+                {% else %}
+                <img src="{% static 'mascotas/img/' %}{{ mascota.foto }}" class="pet-image" alt="{{ mascota.nombre }}">
+                {% endif %}
+                <p class="pet-name">{{ mascota.nombre }}</p>
+            </div>
+            {% empty %}
+            <p>No hay mascotas registradas aún.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

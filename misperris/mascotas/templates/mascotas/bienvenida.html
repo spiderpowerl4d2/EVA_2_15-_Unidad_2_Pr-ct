@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida</title>
+</head>
+<body>
+    {% if user.autenticación %}
+        <p>Bienvenido, {{ user.username }}. ¡Gracias por volver!</p>
+    {% else %}
+        <p>Hola, visitante! <a href= "/login/">Inicia sesión</a> para disfrutar de más características.</p>
+    {% endif %}
+</body>
+</html>
